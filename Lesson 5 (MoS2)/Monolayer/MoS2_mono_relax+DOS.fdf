@@ -1,0 +1,101 @@
+SystemName      Conv_mono
+SystemLabel     MoS2_mono
+
+NumberOfAtoms    3
+NumberOfSpecies  2
+%block ChemicalSpeciesLabel
+  1  16 S
+  2  42 Mo
+%endblock ChemicalSpeciesLabel
+
+LatticeConstant 1.0 Ang
+%block LatticeParameters
+  3.166 3.166 20.000 90 90 120
+%endblock LatticeParameters
+
+AtomicCoordinatesFormat Fractional
+%block AtomicCoordinatesAndAtomicSpecies
+0.00000   0.00000   0.38801   1
+0.00000   0.00000   0.54652   1
+0.66667   0.33333   0.46683   2
+%endblock AtomicCoordinatesAndAtomicSpecies
+
+%block kgrid_Monkhorst_Pack
+  15  0   0   0.0
+  0   15  0   0.0
+  0   0   1  0.0
+%endblock kgrid_Monkhorst_Pack
+
+MeshCutoff           200 Ry
+PAO.BasisSize        DZP
+PAO.BasisType        split
+SolutionMethod       diagon
+XC.authors           KBM
+XC.functional        VDW
+
+ElectronicTemperature  500 K
+
+MaxSCFIterations     400
+DM.Tolerance         1.d-5
+DM.MixingWeight      0.02
+DM.NumberPulay       8
+Diag.ParallelOverK   T
+LongOutput           T
+
+MD.TypeOfRun         cg
+MD.NumCGsteps        400
+MD.VariableCell      T
+MD.UseSaveXV         T
+MD.UseSaveCG         T
+WriteMDHistory       T
+
+		# -- SPIN --
+
+SpinPolarized	F
+#Spin          		non-polarized     # non-polarized for non-magnetic
+DM.InitSpin.AF		F	   # gives the antiferromagnetic order if T, otherwise all spin up if F
+
+
+# Fix the total spin to 0 to prevent falling back to FM
+#Spin.Fix                T
+#Spin.Total              0.0
+#%block DM.InitSpin
+#  1  +
+#  2  -
+#%endblock DM.InitSpin
+
+       # -- SAVING DENSITY MATRIX FOR POST RUN --
+
+UseSaveData          T
+LongOutput           T
+
+       # -- PROJECTED DOS & BAND STRUCTURE --
+       
+       
+%block ProjectedDensityOfStates      # to write the Total DOS and PDOS on the basis orbitals, between two given energies
+-15.00 15.00 0.1 500 eV              # energy window from -15 to 15 eV; with gaussian smearing of 0.1 eV; 500 points in the histogram.
+%endblock ProjectedDensityOfStates
+
+%block PDOS.kgrid_Monkhorst_Pack
+    32   0    0      0
+    0    32   0      0
+    0    0   1      0
+%endblock PDOS.kgrid_Monkhorst_Pack
+
+
+BandLinesScale       ReciprocalLatticeVectors
+
+
+%block BandLines
+  1    0.000000  0.000000  0.000000   \Gamma
+ 100   0.500000  0.000000  0.000000   M
+ 100   0.333333  0.333333  0.000000   K
+ 100   0.000000  0.000000  0.000000   \Gamma
+
+%endblock BandLines
+
+       # --Others--
+
+WriteHirshfeldPop   T
+WriteVoronoiPop     T
+WriteMullikenPop    1
