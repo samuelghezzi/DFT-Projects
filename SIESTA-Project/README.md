@@ -2,7 +2,9 @@
 
 This repository documents a series of practical exercise sessions in computational solid-state physics. The main goal is to investigate the structural, electronic and magnetic properties of different materials using **Density Functional Theory (DFT)** calculations performed with **SIESTA**.
 
-The exercises explore how crystal structure, exchange–correlation functionals, spin polarisation and material dimensionality influence the physical properties of solids. Particular attention is given to the choice of computational parameters, the accuracy of the results and their physical interpretation.
+The exercises explore how the choice of crystal structure, exchange–correlation functionals, spin polarisation and parameters influence the output of the calculations. Particular attention is given to the choice of computational parameters, the accuracy of the results, their physical interpretation and the limitations of DFT.
+
+The overall objective is to develop a practical understanding of first-principles simulations, from preparing input files and selecting reliable computational parameters to interpreting the properties of metals, semiconductors, magnetic materials and layered systems.
 
 ## Exercise sessions
 
@@ -66,4 +68,3 @@ The main bulk and monolayer calculations follow a common workflow:
 
 The [exercise report](Report_Samuel_Ghezzi.pdf) presents the computational methods, convergence tests, structural optimisation and electronic structure results for the four sessions. Each chapter discusses the corresponding simulations and their physical interpretation.
 
-The overall objective is to develop a practical understanding of first-principles simulations, from preparing input files and selecting reliable computational parameters to interpreting the properties of metals, semiconductors, magnetic materials and layered systems.
