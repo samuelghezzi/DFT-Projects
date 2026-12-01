@@ -64,6 +64,6 @@ The main bulk and monolayer calculations follow a common workflow:
 
 ## Report
 
-The [exercise report](Report.tex) presents the computational methods, convergence tests, structural optimisation and electronic structure results for the four sessions. Each chapter discusses the corresponding simulations and their physical interpretation.
+The [exercise report](Report_Samuel_Ghezzi.pdf) presents the computational methods, convergence tests, structural optimisation and electronic structure results for the four sessions. Each chapter discusses the corresponding simulations and their physical interpretation.
 
 The overall objective is to develop a practical understanding of first-principles simulations, from preparing input files and selecting reliable computational parameters to interpreting the properties of metals, semiconductors, magnetic materials and layered systems.
