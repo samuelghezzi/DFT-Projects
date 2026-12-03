@@ -12,4 +12,10 @@ Use JupyterLab on a VM with AiiDA, aiida-quantumespresso, a configured `pw.x` co
 
 ## Read the results
 
+<p align="center">
+  <img src="assets/ecutwfc.png" width="30%">
+    <img src="assets/ecutrho.png" width="30%">
+
+</p>
+
 The tables show cutoff pairs, AiiDA PKs, job status, and total energies. Each plot shows the absolute energy difference from the highest tested cutoff in that sweep. The notebook recommends the lowest cutoff whose energy and all higher tested energies fall within **1 meV/atom** of the reference, with at least two higher points supporting the choice.
