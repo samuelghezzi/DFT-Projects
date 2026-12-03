@@ -13,8 +13,8 @@ Use JupyterLab on a VM with AiiDA, aiida-quantumespresso, a configured `pw.x` co
 ## Read the results
 
 <p align="center">
-  <img src="assets/ecutwfc.png" width="30%">
-    <img src="assets/ecutrho.png" width="30%">
+  <img src="ecutwfc.png" width="30%">
+    <img src="ecutrho.png" width="30%">
 
 </p>
 
